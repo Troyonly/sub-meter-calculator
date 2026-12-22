@@ -108,9 +108,9 @@ async function main() {
       continue;
     }
 
-    if (curr < prev) {
+    if (curr <= prev) {
       console.log(
-        "\nCurrent reading cannot be lower than previous reading. Try again. \n",
+        "\nCurrent reading cannot be lower or equal to previous reading. Try again. \n",
       );
       continue;
     }
