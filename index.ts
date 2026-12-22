@@ -1,3 +1,5 @@
+import path from "path";
+
 interface LogEntry {
   date: string;
   prev: number;
@@ -67,7 +69,7 @@ function calculateCost(
   return { kwhUsed, totalCost };
 }
 
-const LOG_FILE = "log.json";
+const LOG_FILE = path.join(import.meta.dirname, "log.json");
 
 function getLastLog(): LogEntry | null {
   if (!fs.existsSync(LOG_FILE)) return null;
