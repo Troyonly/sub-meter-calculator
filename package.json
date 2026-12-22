@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "type": "module"
+}
