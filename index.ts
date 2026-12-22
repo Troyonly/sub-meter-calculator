@@ -98,15 +98,12 @@ async function main() {
   }
 
   while (true) {
-    prev = await askNumber("Previous meter reading (kWh): ");
-    curr = await askNumber("Current meter reading (kWh): ");
-
-    if (lastLog && prev < lastLog.curr) {
-      console.log(
-        `\nPrevious reading (${prev}) cannot be lower than last recorded reading (${lastLog.curr}). Try again. \n`,
-      );
-      continue;
+    if (lastLog) {
+      prev = lastLog.curr;
+    } else {
+      prev = await askNumber("Previous meter reading (kWh): ");
     }
+    curr = await askNumber("Current meter reading (kWh): ");
 
     if (curr <= prev) {
       console.log(
