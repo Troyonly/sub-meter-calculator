@@ -87,7 +87,44 @@ function saveLog(entry: LogEntry): void {
   fs.writeFileSync(LOG_FILE, JSON.stringify(logs, null, 2));
 }
 
+function showHistory(): void {
+  if (!fs.existsSync(LOG_FILE)) {
+    console.log("No Readings Logged Yet.");
+    return;
+  }
+
+  const raw = fs.readFileSync(LOG_FILE, "utf-8");
+  const logs: LogEntry[] = JSON.parse(raw);
+
+  if (logs.length === 0) {
+    console.log("No Readings Logged Yet.");
+    return;
+  }
+
+  let totalKwh = 0;
+  let totalCost = 0;
+
+  console.log("=== Sub-Meter Reading History ===");
+  for (const log of logs) {
+    totalKwh += log.kwhUsed;
+    totalCost += log.totalCost;
+    console.log(
+      `${log.date} | ${log.prev} -> ${log.curr} | ${log.kwhUsed.toFixed(2)} kWh | PHP ${log.totalCost.toFixed(2)}`,
+    );
+  }
+  console.log("----------------------------------------");
+  console.log(
+    `Total: ${totalKwh.toFixed(2)} kWh | PHP ${totalCost.toFixed(2)}`,
+  );
+}
+
 async function main() {
+  if (process.argv.includes("--history")) {
+    showHistory();
+    if (process.stdin.isTTY) process.stdin.setRawMode(false);
+    process.exit(0);
+  }
+
   console.log("=== Sub-Meter Electricity Calculator ===");
 
   const lastLog = getLastLog();
