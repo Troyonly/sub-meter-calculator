@@ -23,10 +23,10 @@ function askNumber(question: string): Promise<number> {
       // Esc or Ctrl+C to exit
       if (key && (key.name === "escape" || (key.ctrl && key.name === "c"))) {
         process.stdout.write("\nCancelled by user.\n");
-        process.stdin.setRawMode(false);
+        if (process.stdin.isTTY) process.stdin.setRawMode(false);
         process.exit(0);
       }
-      // Enter Submits (only if input has at keast ibe digit)
+      // Enter Submits (only if input has at least one digit)
       if (key && key.name === "return") {
         if (/^\d+(\.\d+)?$/.test(input)) {
           process.stdin.removeListener("keypress", onKeypress);
@@ -69,7 +69,7 @@ function calculateCost(
 
 const LOG_FILE = "log.json";
 
-function getLastlog(): LogEntry | null {
+function getLastLog(): LogEntry | null {
   if (!fs.existsSync(LOG_FILE)) return null;
   const raw = fs.readFileSync(LOG_FILE, "utf-8");
   const logs: LogEntry[] = JSON.parse(raw);
@@ -90,7 +90,7 @@ function saveLog(entry: LogEntry): void {
 async function main() {
   console.log("=== Sub-Meter Electricity Calculator ===");
 
-  const lastLog = getLastlog();
+  const lastLog = getLastLog();
   let prev: number, curr: number;
 
   if (lastLog) {
